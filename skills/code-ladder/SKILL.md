@@ -20,6 +20,17 @@ A escada só começa quando duas condições são verdadeiras:
 Se uma condição falta, cumpra essa condição primeiro.
 A escada nunca substitui entender o problema ou ler o código.
 
+Antes de mudar uma função, procure todos os lugares que a chamam.
+Liste tudo o que a mudança precisa alcançar: chamadores, testes, dados de teste, configuração e exportações.
+Pergunte o que a mudança pode quebrar para quem já usa o código: dados perdidos ou expostos, chamadores que param de funcionar.
+
+Use o método que não erra em silêncio.
+Para achar chamadas ou mudar muitos lugares de uma vez, a busca de texto também pega comentários, strings e nomes parecidos. Confira cada resultado ou use o parser da linguagem.
+Para ler ou mudar arquivos estruturados, como JSON ou CSV, use a biblioteca da linguagem, não edição de texto nem transcrição manual.
+
+Numa correção de bug, corrija a causa uma vez, no código compartilhado.
+Não corrija o mesmo bug em cada chamador.
+
 ## O que "resolve" significa
 
 Um degrau resolve o problema somente quando:
@@ -82,17 +93,33 @@ Siga as convenções do projeto.
 Se o código tem lógica com ramificação, escreva um teste para cada caminho importante.
 Se o projeto não tem infraestrutura de teste, diga isso ao usuário e proponha como testar.
 
+### Entre opções que resolvem
+
+Se duas opções resolvem com o mesmo tamanho, escolha a que acerta os casos de borda.
+Prefira o lugar e o estilo que o código vizinho já usa a um arquivo ou módulo novo.
+
+Se você aceita um atalho com um limite conhecido, escreva um comentário curto no código.
+O comentário diz o limite e quando trocar o atalho por uma solução completa.
+
 ## O que nunca cortar
 
 Validação de entrada, tratamento de erro, segurança, acessibilidade e teste fazem parte do necessário.
 Eles nunca são linhas para economizar.
 Se um degrau só parece mais simples porque perde uma dessas proteções, ele não resolve.
+Código que você move, junta ou reescreve mantém a validação e o tratamento de erro que tinha.
 
 ## Como relatar
 
 Diga ao usuário, em uma ou duas frases, qual degrau você usou e por quê.
 Faça isso principalmente quando você reutilizou algo, usou um recurso nativo ou decidiu não escrever código.
 Não escreva um relatório da escada inteira.
+
+Termine a resposta com uma ou duas linhas sobre:
+
+- o que você deixou de fora ou não conferiu;
+- o risco que o usuário precisa saber, como um caso ambíguo ou um comportamento que mudou.
+
+Se não há nada disso, não escreva essas linhas.
 
 ## Limites
 
