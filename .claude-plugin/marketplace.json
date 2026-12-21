@@ -8,7 +8,7 @@
     {
       "name": "lean-skills",
       "source": "./",
-      "description": "Família pequena de skills componíveis: align-lite, code-ladder e router.",
+      "description": "Uma estagiária cuidadosa para o Claude Code: estagiaria, align-lite e review-lite.",
       "version": "0.1.0"
     }
   ]

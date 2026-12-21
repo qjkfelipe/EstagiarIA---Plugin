@@ -1,7 +1,7 @@
 {
   "name": "lean-skills",
   "version": "0.1.0",
-  "description": "Família pequena de skills componíveis: alinhar antes de mudar, escolher a solução mais simples que resolve, e conferir na medida do risco.",
+  "description": "Uma estagiária cuidadosa: pergunta em vez de chutar, usa o que o projeto já tem, faz só o que foi pedido, testa e conta o que não conferiu. Também alinha e revisa quando o usuário pede.",
   "author": {
     "name": "Felipe Baseggio",
     "url": "https://github.com/qjkfelipe"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/qjkfelipe/EstagiarIA---Plugin",
   "repository": "https://github.com/qjkfelipe/EstagiarIA---Plugin",
   "license": "MIT",
-  "keywords": ["skills", "alignment", "simplicity", "verification"]
+  "keywords": ["skills", "alignment", "simplicity", "verification", "review"]
 }

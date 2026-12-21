@@ -2,7 +2,16 @@
 
 **lean-skills**
 
-Uma família pequena de skills componíveis para Claude Code.
+Uma estagiária cuidadosa para o Claude Code, em uma família pequena de skills componíveis.
+
+> Pergunta em vez de chutar, usa o que a casa já tem, não mexe no que não pediram,
+> só diz "pronto" depois de testar e conta o que não conferiu.
+
+| Você quer | Use |
+|---|---|
+| que ela trabalhe com cuidado na sessão inteira | `/estagiaria` (o modelo também pode ligar sozinho) |
+| alinhar uma mudança maior antes de começar | `/align-lite` |
+| conferir o trabalho pronto contra o seu pedido | `/review-lite` |
 
 Cada skill tem um propósito único. A meta de cada uma é **fazer só o necessário e
 decidir bem**. Economia de tokens é uma consequência, medida depois. Ela nunca é
@@ -18,12 +27,31 @@ acessibilidade ou teste para parecer econômica.
   plugin.json          metadados do plugin
   marketplace.json     catálogo para distribuição via marketplace
 skills/
+  estagiaria/SKILL.md  model-invoked, e você também pode chamar
   align-lite/SKILL.md  user-invoked
-  code-ladder/SKILL.md model-invoked
-  router/SKILL.md      model-invoked
+  review-lite/SKILL.md user-invoked
 ```
 
 ## As três skills
+
+### estagiaria (model-invoked, e você também pode chamar)
+
+O modelo usa esta skill em tarefas de código. Você também pode ligá-la com
+`/estagiaria`. Ela vale para a sessão, até você dizer "pare a estagiaria".
+
+- **Antes de começar**: lê o código e pergunta só o que muda o resultado e o
+  projeto não responde, com uma recomendação em cada pergunta.
+- **Ao escrever**: usa a primeira opção que resolve, nesta ordem: não escrever
+  nada, o que já existe no projeto, a biblioteca padrão, um recurso nativo, uma
+  dependência já instalada, poucas linhas claras, o mínimo de código novo.
+- **Escopo**: corrige a causa uma vez, e também onde a mesma causa se repete.
+  Um erro de outra causa ela conta, mas não conserta.
+- **Antes de entregar**: testa, atualiza o README quando a mudança pede e conta
+  o que não conferiu.
+
+Ela substitui as skills `code-ladder` e `router`, com as mesmas ideias em um
+texto bem mais curto. Nos testes, o texto curto acertou o mesmo que os dois. A
+personagem não mudou o resultado; ela está aqui para deixar claro o papel do plugin.
 
 ### align-lite (user-invoked)
 
@@ -34,39 +62,18 @@ O objetivo é evitar retrabalho por mal-entendido, não burocratizar tarefas sim
 
 `disable-model-invocation: true` garante que só o usuário a dispara.
 
-### code-ladder (model-invoked)
+### review-lite (user-invoked)
 
-O modelo usa esta skill antes de escrever código.
-Ela só roda depois de entender o problema e ler o código real que a mudança toca.
-Ela pede o método que não erra em silêncio, como o parser da linguagem em vez de
-busca de texto. Depois percorre a escada e para no primeiro degrau que resolve:
+Você chama com `/review-lite` quando uma mudança está pronta.
+A skill compara a mudança com o que você pediu e aponta, com prova:
 
-1. Isso precisa existir?
-2. Já existe algo assim neste projeto?
-3. A biblioteca padrão da linguagem resolve?
-4. Um recurso nativo da plataforma resolve?
-5. Uma dependência já instalada resolve?
-6. Dá para fazer em poucas linhas, com clareza?
-7. Só então, o mínimo necessário, com teste se houver lógica com ramificação.
+- o que faltou;
+- o que quebrou;
+- a validação, o tratamento de erro ou o teste que se perdeu;
+- o que sobrou, ou seja, o que ninguém pediu.
 
-`user-invocable: false` tira a skill do menu `/`; o modelo a usa pelo `description`.
-
-### router (model-invoked)
-
-O modelo usa esta skill quando a tarefa tem trabalho mecânico: linter,
-formatador, testes, contagens, conversões, extração de dados.
-
-- **Execução direta**: um comando ou script curto que já resume o resultado.
-- **Conferência na medida do risco**: leve por padrão. Um segundo método
-  independente só quando a tarefa grava ou apaga dados, ou quando o método tem
-  uma armadilha conhecida.
-
-O que exige julgamento (design, segurança, interpretação) o modelo pensa com cuidado.
-
-Uma versão anterior delegava o trabalho mecânico a um subagente num modelo mais
-barato. Em cinco rodadas de testes, sempre com exercícios novos, a delegação
-nunca compensou: o modelo principal resolvia cada caso com um comando ou um
-script, mais rápido e sem erro. Por isso o subagente saiu do plugin.
+Ela não corrige nada sem você pedir. Os testes e o linter continuam rodando
+durante o trabalho, com ou sem revisão.
 
 ## Como se combinam
 
@@ -74,17 +81,13 @@ script, mais rápido e sem erro. Por isso o subagente saiu do plugin.
 usuário ──/align-lite──► escopo alinhado (ou nenhuma pergunta, se já claro)
                               │
                               ▼
-                  modelo principal entende e lê o código
-                              │
-            ┌─────────────────┴─────────────────┐
-            ▼                                   ▼
-       code-ladder                            router
-  (escolhe a solução mais          (executa o mecânico direto;
-   simples que resolve)             confere na medida do risco)
+                         estagiaria
+     (lê, pergunta só o que falta, faz o pedido, testa, conta o que não conferiu)
                               │
                               ▼
-            modelo principal revisa e decide o resultado final
+usuário ──/review-lite──► lista de problemas confirmados (só quando você chama)
 ```
 
 Regra de composição: uma skill user-invoked nunca chama outra skill user-invoked.
-`align-lite` pode levar o modelo a usar `code-ladder` e `router`, que são model-invoked.
+`align-lite` e `review-lite` podem levar o modelo a usar `estagiaria`, porque o
+modelo também pode usá-la sozinho.

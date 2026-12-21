@@ -83,7 +83,7 @@ A exceção é uma mudança arriscada ou irreversível: nesse caso, peça um "si
 
 - Esta skill não substitui ler o código. Ela vem depois da leitura.
 - Esta skill não chama outra skill user-invoked.
-- As skills model-invoked deste plugin, como code-ladder e router, continuam valendo durante o trabalho.
+- A skill estagiaria, que o modelo pode usar sozinho, continua valendo durante o trabalho.
 - O alinhamento nunca reduz validação, tratamento de erro, segurança, acessibilidade ou teste.
 - Se o usuário pedir para pular uma dessas proteções, diga o risco em uma frase e registre isso no resumo.
 - O estilo curto destas instruções vale só para elas. Escreva para o usuário de forma natural e clara.
