@@ -35,12 +35,18 @@ Estes casos merecem pergunta:
 - O escopo não está claro: não se sabe o que entra e o que fica de fora.
 - O critério de pronto não está claro.
 - A mudança apaga dados, quebra uma interface pública ou afeta outras pessoas.
+- O pedido não diz o formato, o destino ou o público do resultado, e o projeto não decide isso.
+  Exemplo: "adicione exportação" sem dizer o formato nem para onde o arquivo vai.
 
 Estes casos não merecem pergunta:
 
 - O projeto já tem um padrão claro para o detalhe.
-- A escolha é fácil de mudar depois.
+- A escolha é interna e fácil de mudar depois.
 - A pergunta só confirma o que o usuário já disse.
+
+Uma escolha não é fácil de mudar depois quando ela cria uma interface nova,
+adiciona uma dependência ou define um formato que outras pessoas vão usar.
+Nesses casos, pergunte em vez de escolher sozinho.
 
 Se nenhuma dúvida muda o resultado, não pergunte nada. Vá para o passo 4.
 
