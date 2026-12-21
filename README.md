@@ -21,8 +21,6 @@ skills/
   align-lite/SKILL.md  user-invoked
   code-ladder/SKILL.md model-invoked
   router/SKILL.md      model-invoked
-agents/
-  mechanical-runner.md subagente barato usado pelo router
 ```
 
 ## As três skills
@@ -40,7 +38,8 @@ O objetivo é evitar retrabalho por mal-entendido, não burocratizar tarefas sim
 
 O modelo usa esta skill antes de escrever código.
 Ela só roda depois de entender o problema e ler o código real que a mudança toca.
-Ela percorre a escada e para no primeiro degrau que resolve:
+Ela pede o método que não erra em silêncio, como o parser da linguagem em vez de
+busca de texto. Depois percorre a escada e para no primeiro degrau que resolve:
 
 1. Isso precisa existir?
 2. Já existe algo assim neste projeto?
@@ -54,19 +53,20 @@ Ela percorre a escada e para no primeiro degrau que resolve:
 
 ### router (model-invoked)
 
-O modelo usa esta skill ao dividir uma tarefa em subtarefas.
-Ela classifica cada subtarefa:
+O modelo usa esta skill quando a tarefa tem trabalho mecânico: linter,
+formatador, testes, contagens, conversões, extração de dados.
 
-- **Mecânica sobre arquivos** (contagem de linhas, conversão de formato,
-  extração de texto, edição já definida): vai para o subagente `mechanical-runner`.
-- **Mecânica com comando** (linter, formatador, testes): fica com o modelo
-  principal, porque o `mechanical-runner` não tem `Bash`.
-- **Julgamento** (design, revisão de segurança, interpretação de resultado):
-  fica com o modelo principal da sessão.
+- **Execução direta**: um comando ou script curto que já resume o resultado.
+- **Conferência na medida do risco**: leve por padrão. Um segundo método
+  independente só quando a tarefa grava ou apaga dados, ou quando o método tem
+  uma armadilha conhecida.
 
-O modelo barato é declarado no frontmatter de `agents/mechanical-runner.md`
-(`model: haiku`), não na skill.
-A decisão ou revisão final nunca vai para o modelo barato.
+O que exige julgamento (design, segurança, interpretação) o modelo pensa com cuidado.
+
+Uma versão anterior delegava o trabalho mecânico a um subagente num modelo mais
+barato. Em cinco rodadas de testes, sempre com exercícios novos, a delegação
+nunca compensou: o modelo principal resolvia cada caso com um comando ou um
+script, mais rápido e sem erro. Por isso o subagente saiu do plugin.
 
 ## Como se combinam
 
@@ -79,8 +79,8 @@ usuário ──/align-lite──► escopo alinhado (ou nenhuma pergunta, se já
             ┌─────────────────┴─────────────────┐
             ▼                                   ▼
        code-ladder                            router
-  (escolhe a solução mais          (separa mecânico de julgamento;
-   simples que resolve)             mecânico → mechanical-runner)
+  (escolhe a solução mais          (executa o mecânico direto;
+   simples que resolve)             confere na medida do risco)
                               │
                               ▼
             modelo principal revisa e decide o resultado final
