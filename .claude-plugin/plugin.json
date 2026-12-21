@@ -3,8 +3,11 @@
   "version": "0.1.0",
   "description": "Família pequena de skills componíveis: alinhar antes de mudar, escolher a solução mais simples que resolve, e delegar só o trabalho mecânico.",
   "author": {
-    "name": "TODO"
+    "name": "Felipe Baseggio",
+    "url": "https://github.com/qjkfelipe"
   },
+  "homepage": "https://github.com/qjkfelipe/EstagiarIA---Plugin",
+  "repository": "https://github.com/qjkfelipe/EstagiarIA---Plugin",
   "license": "MIT",
   "keywords": ["skills", "alignment", "simplicity", "delegation"]
 }
