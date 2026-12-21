@@ -57,8 +57,10 @@ Ela percorre a escada e para no primeiro degrau que resolve:
 O modelo usa esta skill ao dividir uma tarefa em subtarefas.
 Ela classifica cada subtarefa:
 
-- **Mecânica** (linter, formatação, contagem de linhas, conversão de formato,
-  extração de texto): vai para o subagente `mechanical-runner`.
+- **Mecânica sobre arquivos** (contagem de linhas, conversão de formato,
+  extração de texto, edição já definida): vai para o subagente `mechanical-runner`.
+- **Mecânica com comando** (linter, formatador, testes): fica com o modelo
+  principal, porque o `mechanical-runner` não tem `Bash`.
 - **Julgamento** (design, revisão de segurança, interpretação de resultado):
   fica com o modelo principal da sessão.
 
