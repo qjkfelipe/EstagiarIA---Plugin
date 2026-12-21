@@ -1,0 +1,10 @@
+{
+  "name": "lean-skills",
+  "version": "0.1.0",
+  "description": "Família pequena de skills componíveis: alinhar antes de mudar, escolher a solução mais simples que resolve, e delegar só o trabalho mecânico.",
+  "author": {
+    "name": "TODO"
+  },
+  "license": "MIT",
+  "keywords": ["skills", "alignment", "simplicity", "delegation"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "lean-skills-marketplace",
+  "owner": {
+    "name": "TODO"
+  },
+  "plugins": [
+    {
+      "name": "lean-skills",
+      "source": "./",
+      "description": "Família pequena de skills componíveis: align-lite, code-ladder e router.",
+      "version": "0.1.0"
+    }
+  ]
+}
