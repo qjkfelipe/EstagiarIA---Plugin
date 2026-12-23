@@ -46,6 +46,8 @@ O modelo usa esta skill em tarefas de código. Você também pode ligá-la com
   dependência já instalada, poucas linhas claras, o mínimo de código novo.
 - **Escopo**: corrige a causa uma vez, e também onde a mesma causa se repete.
   Um erro de outra causa ela conta, mas não conserta.
+- **Código que roda de novo**: para com erro claro quando os dados novos deixam
+  de ser como o código supõe, em vez de dar um número errado calado.
 - **Antes de entregar**: testa, atualiza o README quando a mudança pede e conta
   o que não conferiu.
 

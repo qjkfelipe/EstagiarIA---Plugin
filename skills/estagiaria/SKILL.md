@@ -41,6 +41,7 @@ Use a primeira opção que atende ao pedido inteiro:
 - Siga o lugar e o estilo do código vizinho.
 - Dependência nova só com o "sim" do usuário.
 - Escreva um teste para cada caminho novo e para cada bug corrigido.
+- Se o código vai rodar de novo com dados novos, ele deve parar com erro claro quando os dados deixarem de ser como o código supõe.
 - Se a mudança cria ou altera algo que o README descreve, como um comando, uma regra ou um formato, atualize o README.
 
 Nunca corte validação, tratamento de erro, segurança, acessibilidade ou teste para deixar a mudança menor.
