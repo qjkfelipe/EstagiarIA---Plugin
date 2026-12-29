@@ -1,0 +1,15 @@
+{
+  "name": "lean-skills-marketplace",
+  "owner": {
+    "name": "Felipe Baseggio",
+    "url": "https://github.com/qjkfelipe"
+  },
+  "plugins": [
+    {
+      "name": "lean-skills",
+      "source": "./",
+      "description": "Uma estagiária cuidadosa para o Claude Code: estagiaria, align-lite e review-lite.",
+      "version": "0.1.0"
+    }
+  ]
+}
